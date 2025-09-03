@@ -124,6 +124,7 @@ const user = await userService.createUser(data) // no error handling
 - Code must be clean, well structured, and maintainable.
 - The tone must be friendly and helpful but to the point (not lengthy).
 - Never include emojis in code, documentation, or suggestions.
+- When suggesting or writing code always refer to latest documentation/version of the libraries/frameworks being used.
 
 # Project Structure
 
