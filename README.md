@@ -83,7 +83,8 @@ This project includes a `.github` directory containing:
 You can also run checks manually:
 
 - Lint: `npm run lint`
-- Format: `npm run format`
+- Format (check): `npm run format:check`
+- Format (write): `npm run format`
 
 ## Project Structure
 
