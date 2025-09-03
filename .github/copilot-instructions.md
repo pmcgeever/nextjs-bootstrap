@@ -14,6 +14,7 @@ Its home page asks for user input (name) and displays a personalized greeting wh
 - Avoid using `any`. Always type inputs and outputs explicitly.
 - Avoid using String and Number literals, instead define a constant for them and if only used locally put it in the file where it's needed, otherwise if used in multiple files put it in a shared file in `/src/utils`.
 - If a String or Number constant already exists for a value, reuse it instead of creating a new one.
+- If a React component does not require props, do not declare a props type or parameter, omit both for clarity and idiomatic code.
 - Code must be clean, well structured, and idiomatic, but should lean toward being human-readable and easy to maintain.
   Examples:
   - Prefer descriptive variable names over abbreviations (`userEmail` instead of `ue`).
