@@ -89,27 +89,28 @@ You can also run checks manually:
 
 ```
 /nextjs-bootstrap
-  .github/
-    copilot-instructions.md     # Custom Github Copilot instructions.
-  .husky/                       # Git pre commit/push hooks
-  app/
-    layout.tsx                  # Root layout (shared UI, HTML <head>)
-    page.tsx                    # Home page → "/"
-    error.tsx                   # Root-level error UI
-    not-found.tsx               # Root-level 404
-    about/
-      page.tsx                  # About page → "/about"
-  components/                   # Reusable UI components
-  lib/                          # Auth, API clients, helper libraries
-  public/                       # Static assets
-  services/                     # # Business logic services (API calls, domain services)
-  styles/
-    globals.css                 # Global styles (CSS, Tailwind, etc.)
-  utils/                        # Utility functions
-  .prettierrc.json              # Prettier code formatting rules
-  eslint.config.js              # Code analyser configuration
-  next.config.js
+  .github/                       # GitHub config, workflows, Copilot instructions
+    copilot-instructions.md       # Custom GitHub Copilot instructions
+  .husky/                         # Git pre-commit/push hooks
+  /public                         # Static assets (served as-is)
+  /src
+    /app
+      layout.tsx                  # Root layout (shared UI, HTML <head>)
+      page.tsx                    # Home page → "/"
+      error.tsx                   # Root-level error UI
+      not-found.tsx               # Root-level 404
+      /about
+        page.tsx                  # About page → "/about"
+    /components                   # Reusable UI components (presentational only)
+    /lib                          # Shared libraries: auth, API clients, DB connectors
+    /services                     # Business logic services (application/domain use cases)
+    /styles
+      globals.css                 # Global styles (CSS, Tailwind, etc.)
+    /utils                        # Pure utility functions (no side effects)
+  .prettierrc.json                # Prettier code formatting rules
+  eslint.config.js                # ESLint configuration
+  next.config.js                  # Next.js configuration
   package.json
-  tsconfig.json                 # TypeScript config
+  tsconfig.json                   # TypeScript configuration
   README.md
 ```

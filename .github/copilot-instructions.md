@@ -130,33 +130,32 @@ const user = await userService.createUser(data) // no error handling
 The project follows this structure. Place new files in the appropriate directories.
 
 ```
-    /project-dir
-      .github/                       # GitHub config, workflows, Copilot instructions
-        copilot-instructions.md      # Custom GitHub Copilot instructions
-      .husky/                        # Git hooks (pre-commit, pre-push)
-      app/                           # Next.js App Router entrypoint
-        layout.tsx                   # Root layout (shared UI, HTML <head>)
-        page.tsx                     # Home page → "/"
-        error.tsx                    # Root-level error UI
-        not-found.tsx                # Root-level 404
-        about/
-          page.tsx                   # About page → "/about"
-      components/                    # Reusable UI components only
-                                     # (no business logic, no DB access)
-      lib/                           # Shared libraries: auth, API clients, DB connectors
-                                     # (contains side-effect code such as database or external APIs)
-      public/                        # Static assets (served as-is)
-      services/                      # Business logic services
-                                     # (application use cases, domain rules; pure functions preferred)
-      styles/                        # Global and scoped styling (e.g., Tailwind, CSS)
-        globals.css
-      utils/                         # Pure utility functions (no side effects)
-      .prettierrc.json               # Prettier formatting rules
-      eslint.config.js               # ESLint configuration
-      next.config.js                 # Next.js configuration
-      package.json                   # Dependencies and scripts
-      tsconfig.json                  # TypeScript configuration
-      README.md                      # Project documentation
+/project-dir
+  .github/                       # GitHub config, workflows, Copilot instructions
+    copilot-instructions.md       # Custom GitHub Copilot instructions
+  .husky/                         # Git hooks (pre-commit, pre-push)
+  /public                         # Static assets (served as-is)
+  /src
+    /app                          # Next.js App Router entrypoint
+      layout.tsx                  # Root layout (shared UI, HTML <head>)
+      page.tsx                    # Home page → "/"
+      error.tsx                   # Root-level error UI
+      not-found.tsx               # Root-level 404
+      /about
+        page.tsx                  # About page → "/about"
+    /components                   # Reusable UI components only (no business logic, no DB access)
+    /lib                          # Shared libraries: auth, API clients, DB connectors
+                                  # (contains side-effect code such as database or external APIs)
+    /services                     # Business logic services (application use cases, domain rules; pure functions preferred)
+    /styles                       # Global and scoped styling (e.g., Tailwind, CSS)
+      globals.css
+    /utils                        # Pure utility functions (no side effects)
+  .prettierrc.json                # Prettier formatting rules
+  eslint.config.js                # ESLint configuration
+  next.config.js                  # Next.js configuration
+  package.json                    # Dependencies and scripts
+  tsconfig.json                   # TypeScript configuration
+  README.md                       # Project documentation
 ```
 
 ## Folder Rules
@@ -182,7 +181,7 @@ The project follows this structure. Place new files in the appropriate directori
 # PR Review Checklist
 
 - All tests must pass.
-- No console.log or console.* calls should remain.
+- No console.log or console.\* calls should remain.
 - Code must use the logger utility for all logging.
 - UI must be accessible (e.g. alt attributes on images).
 - Business logic must not be placed in React components.
