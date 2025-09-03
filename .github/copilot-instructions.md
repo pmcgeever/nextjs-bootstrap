@@ -21,6 +21,43 @@ Its home page asks for user input (name) and displays a personalized greeting wh
   - Prefer small, focused functions over large, complex ones.
   - Prefer clear code to clever code (readability > brevity).
 
+# Typescript Usage
+
+- Always add explicit types at module boundaries:
+  - Function parameters
+  - Function return values
+  - Exported constants, objects, and classes
+  - API responses and database models
+- Inside functions, rely on type inference for simple and obvious local variables.
+- Never use `any`. Use proper types, or if necessary, `unknown` with explicit narrowing.
+- Prefer `interface` or `type` aliases for structured objects.
+- Use `null` and `undefined` consciously — do not allow untyped values.
+
+## Examples
+
+**Correct (explicit types at boundaries, inference inside):**
+
+```
+export interface User {
+  id: string;
+  email: string;
+  createdAt: Date;
+}
+
+export async function createUser(email: string): Promise<User> {
+  const id = crypto.randomUUID();     // inferred as string
+  return { id, email, createdAt: new Date() };
+}
+```
+
+**Incorrect (missing boundary types, relying on inference at API boundary):**
+
+```
+export async function createUser(email) {
+  return { id: crypto.randomUUID(), email, createdAt: new Date() };
+}
+```
+
 # Logging
 
 - Do not use console.log, console.error, or other console methods directly.
