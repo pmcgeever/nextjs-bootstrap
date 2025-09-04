@@ -31,6 +31,7 @@ The purpose of this project is to provide a simple but good baseline for creatin
 1. From inside the project directory run `npm install`.
 1. Install the following Visual Studio Code plugins:
 1. ESLint
+1. CSS IntelliSense extension
 1. Prettier - Code formatter
 1. Github Copilot (if you are going to use an AI agent)
 1. Github Copilot Chat (as above)
@@ -64,7 +65,7 @@ The app will be running and accessible on `http://localhost:3000`.
 
 The app will be running and accessible on `http://localhost:3000`.
 
-> Note: The port can be changed by using `npm run start -p 4000` or `PORT=4000 npm run start`.
+> Note: The port can be changed by using `npm run start -- -p 4000` or `PORT=4000 npm run start`. If running on wsl2 (Ubuntu on Windows), you will need to bind the app to `0.0.0.0` so add `-- --hostname 0.0.0.0` e.g. `npm run dev -- -p 4000 --hostname 0.0.0.0`
 
 # Technical Information
 
